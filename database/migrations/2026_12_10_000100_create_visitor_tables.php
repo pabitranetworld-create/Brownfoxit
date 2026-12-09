@@ -27,8 +27,8 @@ return new class extends Migration
                 $t->string('landing_path', 255)->nullable();
                 $t->unsignedInteger('pageviews')->default(0);
                 $t->unsignedInteger('duration')->default(0);
-                $t->timestamp('started_at')->index();
-                $t->timestamp('last_seen_at')->index();
+                $t->dateTime('started_at')->index();
+                $t->dateTime('last_seen_at')->index();
             });
         }
         if (! Schema::hasTable('visitor_pageviews')) {
@@ -40,7 +40,7 @@ return new class extends Migration
                 $t->string('title', 255)->nullable();
                 $t->string('search_term', 120)->nullable();
                 $t->unsignedInteger('seconds')->default(0);
-                $t->timestamp('created_at')->index();
+                $t->dateTime('created_at')->index();
             });
         }
     }
