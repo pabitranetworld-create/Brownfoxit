@@ -339,13 +339,14 @@ class Schema
             ],
 
             'seo_integrations' => [
-                'title' => 'SEO: Google ও Bing', 'icon' => 'fa-brands fa-google',
-                'intro' => 'Google Search Console, Bing Webmaster Tools আর Google Analytics যুক্ত করুন। এখানে কখনো Google-এর পাসওয়ার্ড দেবেন না — শুধু কোড।',
+                'title' => 'Google, Bing ও Facebook Pixel', 'icon' => 'fa-brands fa-google',
+                'intro' => 'Google Search Console, Bing Webmaster Tools, Google Analytics আর Facebook (Meta) Pixel যুক্ত করুন। এখানে কখনো কোনো পাসওয়ার্ড দেবেন না — শুধু কোড/ID।',
                 'fields' => [
                     ['key' => 'google_verification', 'label' => 'Google Search Console verification কোড', 'type' => 'text', 'help' => 'Search Console → Add property → URL prefix → "HTML tag" বেছে নিন। <meta … content="এই অংশটুকু"> কপি করে দিন।'],
                     ['key' => 'bing_verification', 'label' => 'Bing Webmaster verification কোড', 'type' => 'text', 'help' => 'Bing Webmaster → Add site → "HTML Meta Tag" → content="…" অংশটুকু। (Search Console থেকে Import করলে এটা লাগে না।)'],
                     ['key' => 'ga4_id', 'label' => 'Google Analytics 4 Measurement ID', 'type' => 'text', 'help' => 'যেমন G-XXXXXXXXXX (Admin → Data streams → Web)'],
-                    ['key' => 'consent_required', 'label' => 'Analytics চালুর আগে ভিজিটরের অনুমতি নিন (EU/UK-এর জন্য প্রয়োজন)', 'type' => 'checkbox', 'default' => true, 'help' => 'চালু থাকলে নিচে ছোট একটি Accept/Decline বার দেখাবে; Accept না করা পর্যন্ত Analytics কুকি রাখবে না (Google Consent Mode v2)।'],
+                    ['key' => 'fb_pixel_id', 'label' => 'Facebook (Meta) Pixel ID', 'type' => 'text', 'help' => 'শুধু সংখ্যাটা, যেমন 123456789012345। Meta Events Manager → Data sources → আপনার Pixel → Settings-এ "Pixel ID" পাবেন। পুরো কোড পেস্ট করবেন না। PageView, ViewContent, AddToCart, InitiateCheckout আর Purchase নিজে থেকে পাঠানো হয়।'],
+                    ['key' => 'consent_required', 'label' => 'Analytics ও Pixel চালুর আগে ভিজিটরের অনুমতি নিন (EU/UK-এর জন্য প্রয়োজন)', 'type' => 'checkbox', 'default' => true, 'help' => 'চালু থাকলে নিচে ছোট একটি Accept/Decline বার দেখাবে; Accept না করা পর্যন্ত Analytics বা Pixel কুকি রাখবে না। শুধু বাংলাদেশের ভিজিটরদের জন্য বন্ধ রাখতে পারেন।'],
                     ['key' => 'privacy_url', 'label' => 'Privacy policy-র লিংক', 'type' => 'text', 'default' => '/privacy-policy'],
                 ],
             ],

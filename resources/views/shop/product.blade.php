@@ -241,3 +241,9 @@
         </div>
     @endif
 @endsection
+
+@push('scripts')
+@php([$pxReg, $pxSale] = $product->prices())
+<script>window.fbq && fbq('track', 'ViewContent', { content_ids: [@json((string) $product->id)], content_name: @json($product->name), content_type: 'product', value: {{ (float) ($pxSale ?? $pxReg ?? 0) }}, currency: @json(store('currency', 'BDT')) });</script>
+@endpush
+

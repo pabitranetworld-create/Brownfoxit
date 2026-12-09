@@ -80,3 +80,10 @@
         </aside>
     </div>
 @endsection
+
+@if ($done)
+@push('scripts')
+<script>(function () { var k = 'bfi_px_' + @json($order->number), seen = null; try { seen = localStorage.getItem(k); } catch (e) {} if (seen || !window.fbq) return; fbq('track', 'Purchase', { value: {{ (float) $order->total }}, currency: @json($order->currency ?: store('currency', 'BDT')) }, { eventID: @json('order-'.$order->number) }); try { localStorage.setItem(k, '1'); } catch (e) {} })();</script>
+@endpush
+@endif
+

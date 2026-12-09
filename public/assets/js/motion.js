@@ -338,6 +338,8 @@
         .then(function (res) {
           if (res.ok) {
             cartCount(res.count);
+            var pid = f.querySelector("input[name=product_id]");
+            if (window.fbq) fbq("track", "AddToCart", { content_ids: pid ? [pid.value] : [], content_type: "product" });
             btn.classList.add("added"); var span = btn.querySelector("span"), old = span && span.textContent; if (span) span.textContent = "Added";
             setTimeout(function () { btn.classList.remove("added"); if (span) span.textContent = old; }, 1800);
             var html = '<i class="fa-solid fa-circle-check"></i> ' + res.message.replace(/</g, "&lt;") + ' <a href="' + res.cart_url + '">View cart</a>';

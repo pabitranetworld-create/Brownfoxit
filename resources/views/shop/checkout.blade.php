@@ -85,3 +85,8 @@
         </aside>
     </form>
 @endsection
+
+@push('scripts')
+<script>window.fbq && fbq('track', 'InitiateCheckout', { value: {{ (float) $t['total'] }}, currency: @json(store('currency', 'BDT')) });</script>
+@endpush
+
