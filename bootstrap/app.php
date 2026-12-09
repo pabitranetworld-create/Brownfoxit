@@ -12,11 +12,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // The deploy hook is called by GitHub Actions, not by a browser form.
-        $middleware->validateCsrfTokens(except: ['_deploy', 'admin/client-log', 'payment/*']); // gateways POST back to /payment/…
+        $middleware->validateCsrfTokens(except: ['_deploy', 'admin/client-log', 'payment/*', '_v']); // gateways POST back to /payment/…
 
         $middleware->alias(['admin' => \App\Http\Middleware\EnsureAdmin::class]);
         // Redirect manager, preferred domain and draft-domain noindex (see App\Http\Middleware\SeoRequests).
         $middleware->prepend(\App\Http\Middleware\SeoRequests::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\TrackVisits::class);
         // Behind Cloudflare / LiteSpeed proxies: believe the proxy about https (not about the host name).
         $middleware->trustProxies(at: '*', headers: \Illuminate\Http\Request::HEADER_X_FORWARDED_FOR | \Illuminate\Http\Request::HEADER_X_FORWARDED_PORT | \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO);
         $middleware->redirectGuestsTo(fn ($request) => $request->is('admin', 'admin/*') ? route('admin.login') : route('account.login'));

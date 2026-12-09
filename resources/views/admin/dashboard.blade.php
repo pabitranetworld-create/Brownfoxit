@@ -11,6 +11,16 @@
         <a href="{{ route('home') }}" target="_blank" class="adm-btn"><i class="fa-solid fa-eye"></i> সাইট দেখুন</a>
     </div>
 
+    @php($vsCmp = rescue(fn () => \App\Analytics\Report::todayVsYesterday(), null, false))
+    @if ($vsCmp)
+        <a href="{{ route('admin.visitors.index') }}" class="adm-card vs-dash">
+            <span><span class="vs-dot"></span> <strong>{{ count(rescue(fn () => \App\Analytics\Report::online(), [], false)) }}</strong> জন এখন সাইটে</span>
+            <span>আজ <strong>{{ number_format($vsCmp['today']) }}</strong> ভিজিটর · <strong>{{ number_format($vsCmp['views_today']) }}</strong> পেইজ ভিউ</span>
+            <span>গতকাল <strong>{{ number_format($vsCmp['yesterday_total']) }}</strong> ভিজিটর</span>
+            <span class="vs-dash-go">ভিজিটর পরিসংখ্যান <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+    @endif
+
     <div class="adm-stats">
         @foreach ($stats as $key => $s)
             <a href="{{ route('admin.resource.index', $key) }}" class="adm-stat">

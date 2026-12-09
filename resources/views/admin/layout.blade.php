@@ -21,13 +21,14 @@
         <nav class="adm-nav">
             <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])><i class="fa-solid fa-gauge"></i> Dashboard</a>
 
+            <a href="{{ route('admin.visitors.index') }}" @class(['on' => request()->routeIs('admin.visitors.*') || request()->route('section') === 'visitors'])><i class="fa-solid fa-chart-line"></i> ভিজিটর পরিসংখ্যান</a>
             <a href="{{ route('admin.pages.index') }}" @class(['on' => request()->routeIs('admin.pages.*')])><i class="fa-solid fa-file-lines"></i> Pages (Page Builder)</a>
             <a href="{{ route('admin.media.index') }}" @class(['on' => request()->routeIs('admin.media.*')])><i class="fa-solid fa-photo-film"></i> Media library</a>
             @php($newMsgs = rescue(fn () => \App\Models\FormSubmission::where('status', 'new')->count(), 0, false))
             <a href="{{ route('admin.messages.index') }}" @class(['on' => request()->routeIs('admin.messages.*')])><i class="fa-solid fa-inbox"></i> Messages @if ($newMsgs)<span class="adm-count">{{ $newMsgs }}</span>@endif</a>
 
             <p class="adm-nav-h">Home Page ও সেটিংস</p>
-            @foreach (array_diff_key(\App\Admin\Schema::sections(), ['store' => 1, 'store_emails' => 1, 'seo' => 1, 'seo_integrations' => 1, 'mail' => 1]) as $sKey => $s)
+            @foreach (array_diff_key(\App\Admin\Schema::sections(), ['store' => 1, 'store_emails' => 1, 'seo' => 1, 'seo_integrations' => 1, 'mail' => 1, 'visitors' => 1]) as $sKey => $s)
                 <a href="{{ route('admin.settings.edit', $sKey) }}" @class(['on' => request()->route('section') === $sKey])><i class="{{ $s['icon'] }}"></i> {{ $s['title'] }}</a>
             @endforeach
 

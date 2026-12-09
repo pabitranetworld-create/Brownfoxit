@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 // Search engines
+// time-on-page / "online now" beacon from the visitor tracker
+Route::post('/_v', \App\Http\Controllers\VisitorPingController::class)->middleware('throttle:120,1')->name('visitors.ping');
 Route::get('/robots.txt', [\App\Http\Controllers\SeoController::class, 'robots'])->name('robots');
 Route::get('/sitemap.xml', [\App\Http\Controllers\SeoController::class, 'index'])->name('sitemap');
 Route::get('/sitemap-{section}.xml', [\App\Http\Controllers\SeoController::class, 'section'])->where('section', '[a-z]+')->name('sitemap.section');
@@ -100,6 +102,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('profile', [Admin\ProfileController::class, 'edit'])->name('profile');
         Route::put('profile', [Admin\ProfileController::class, 'update'])->name('profile.update');
 
+        Route::get('visitors', [Admin\VisitorStatsController::class, 'index'])->name('visitors.index');
+        Route::get('visitors/live', [Admin\VisitorStatsController::class, 'live'])->name('visitors.live');
+        Route::post('visitors/geoip', [Admin\VisitorStatsController::class, 'updateGeo'])->middleware('throttle:5,10')->name('visitors.geoip');
         // Home page blocks: /admin/settings/hero, /admin/settings/about …
         Route::get('settings/{section}', [Admin\SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('settings/{section}', [Admin\SettingsController::class, 'update'])->name('settings.update');

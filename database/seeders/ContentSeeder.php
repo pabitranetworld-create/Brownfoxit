@@ -231,6 +231,16 @@ class ContentSeeder extends Seeder
             return true;
         });
 
+        // Visitor statistics: download the free IP→country database once (can be refreshed in Admin)
+        $this->once('geoip-download', function () {
+            if (! \App\Analytics\GeoIp::installed()) {
+                $res = rescue(fn () => \App\Analytics\GeoIp::update(), ['ok' => false, 'message' => 'error'], false);
+                $this->command?->info('GeoIP: '.$res['message']);
+            }
+
+            return true;
+        });
+
         // Floating chat button: start with the contact details the site already has (Messenger etc. are added in Admin).
         $this->once('chat-widget-defaults', function () {
             if (Setting::get('chat') !== null) {

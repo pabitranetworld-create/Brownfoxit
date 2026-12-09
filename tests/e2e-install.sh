@@ -86,4 +86,7 @@ php tests/store-e2e.php "$BASE" admin@example.com 'Secret@12345'
 echo "== 12. SEO: head tags, sitemap, robots, redirects, SEO editor, Gmail setup"
 php tests/seo-e2e.php "$BASE" admin@example.com 'Secret@12345'
 
+echo "== 13. visitor statistics"
+php tests/visitors-e2e.php "$BASE" admin@example.com 'Secret@12345'
+
 echo "ALL CHECKS PASSED"

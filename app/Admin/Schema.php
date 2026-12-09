@@ -351,6 +351,16 @@ class Schema
                 ],
             ],
 
+            'visitors' => [
+                'title' => 'ভিজিটর ট্র্যাকিং', 'icon' => 'fa-solid fa-chart-line',
+                'intro' => 'সাইটের নিজস্ব ভিজিটর পরিসংখ্যান (Admin → ভিজিটর পরিসংখ্যান)। পুরো IP ঠিকানা রাখা হয় না, আর Bot/Crawler গোনা হয় না।',
+                'fields' => [
+                    ['key' => 'enabled', 'label' => 'ভিজিটর ট্র্যাকিং চালু', 'type' => 'checkbox', 'default' => true],
+                    ['key' => 'exclude_admins', 'label' => 'Admin হিসেবে লগইন থাকলে আমার ভিজিট গুনবে না', 'type' => 'checkbox', 'default' => true],
+                    ['key' => 'retention_months', 'label' => 'কত মাসের ডেটা রাখবে', 'type' => 'number', 'min' => 1, 'max' => 36, 'default' => 12],
+                ],
+            ],
+
             'mail' => [
                 'title' => 'ইমেইল (SMTP)', 'icon' => 'fa-solid fa-envelope', 'mail_test' => true,
                 'intro' => 'Contact/Quote ফর্মের বার্তা (আর পরে অর্ডারের ইমেইল) পাঠাতে cPanel-এর একটা ইমেইল অ্যাকাউন্ট দিন। cPanel → Email Accounts → Connect Devices-এ Host, Port দেখা যায়। সেট না করলে বার্তা শুধু Admin → Messages-এ জমা হবে।',
